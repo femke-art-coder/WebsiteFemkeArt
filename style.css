@@ -1,0 +1,610 @@
+:root {
+    --bg: #17181d;
+    --card: #22252d;
+    --text: #f2eee9;
+
+    --accent: #69d1cd;
+    --accent-hover: #8ce9e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+h3 {
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    color: var(--accent);
+
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 95%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* PROFIL */
+
+.profile {
+    text-align: center;
+    padding: 40px 20px 25px;
+}
+
+.profile img {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 3px solid var(--accent);
+
+    display: block;
+    margin: auto;
+}
+
+.profile h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.6rem;
+    margin-top: 18px;
+}
+
+.subtitle {
+    color: #cfcfcf;
+    margin-top: 8px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quote {
+    margin-top: 15px;
+    color: var(--accent);
+
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+}
+
+/* PFEIL */
+
+.scroll-down {
+
+    position: fixed;
+
+    left: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--accent);
+
+    font-size: 1.4rem;
+
+    text-decoration: none;
+
+    opacity: 0.25;
+
+    transition: all .3s ease;
+
+    z-index: 999;
+}
+
+.scroll-down:hover {
+
+    opacity: 1;
+
+    transform:
+        translateY(-50%) scale(1.2);
+}
+
+/* ALBEN */
+
+.albums {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin: 35px 0 50px;
+}
+
+.album {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+
+.album img {
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: block;
+
+    border: 3px solid #444;
+
+    transition: .3s ease;
+}
+
+.album:hover img {
+
+    transform: scale(1.05);
+
+    border-color: var(--accent);
+}
+
+.album span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: .9rem;
+}
+
+/* TRENNER */
+
+.divider {
+
+    height: 1px;
+
+    background: #313131;
+
+    margin: 35px 0;
+}
+
+/* FEED */
+
+.feed-title {
+
+    text-align: center;
+
+    color: var(--accent);
+
+    font-size: 1.8rem;
+
+    margin-bottom: 25px;
+}
+
+/* POSTS */
+
+.post {
+
+    background: var(--card);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+}
+
+.post-content {
+    padding: 18px 20px 12px;
+}
+
+.post-date {
+
+    font-size: .85rem;
+
+    color: #9e9e9e;
+
+    margin-bottom: 5px;
+}
+
+.post h2 {
+    margin-bottom: 8px;
+}
+
+.post-text {
+
+    color: #dadada;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+/* EIN BILD */
+
+.post-single {
+
+    padding: 0 20px 20px;
+}
+
+.post-single img {
+
+    width: 100%;
+
+    max-height: 500px;
+
+    object-fit: contain;
+
+    background: #181a1f;
+
+    border-radius: 16px;
+}
+
+/* MEHRERE BILDER */
+
+.post-gallery {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 6px;
+
+    padding: 0 20px 20px;
+}
+
+.post-gallery img {
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: contain;
+
+    background: #181a1f;
+
+    border-radius: 14px;
+
+    padding: 4px;
+
+    cursor: pointer;
+}
+
+.post-gallery img:hover {
+    opacity: .9;
+}
+
+/* GALERIESEITEN */
+
+header {
+
+    text-align: center;
+
+    padding: 50px 20px;
+}
+
+.back-link {
+
+    color: var(--accent);
+
+    text-decoration: none;
+}
+
+.back-link:hover {
+
+    color: white;
+}
+
+header h1 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 3rem;
+
+    margin-top: 10px;
+}
+
+.subtitle-gallery {
+
+    margin-top: 12px;
+
+    color: #b9b9b9;
+}
+
+/* WERKE */
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 22px;
+
+    padding-bottom: 70px;
+}
+
+.year-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--accent);
+    font-size: 2.2rem;
+    margin: 40px 0 15px;
+}
+
+.artwork-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 18px;
+}
+
+.artwork-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #181a1f;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.read-more {
+    color: var(--accent);
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#lightbox-image {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+}
+
+#close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+}
+
+.info {
+
+    padding: 16px;
+}
+
+.info h2 {
+
+    margin-bottom: 10px;
+}
+
+.info p {
+
+    color: #d4d4d4;
+}
+
+/* FOOTER */
+
+footer {
+
+    max-width: 760px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: var(--card);
+
+    border-radius: 24px;
+
+    text-align: left;
+
+    color: #bdbdbd;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .25);
+}
+
+footer h3 {
+
+    color: var(--accent);
+
+    margin-top: 15px;
+    margin-bottom: 8px;
+
+    font-size: 1rem;
+}
+
+footer p {
+
+    margin-bottom: 6px;
+
+    font-size: .9rem;
+}
+
+.read-more {
+
+    display: block;
+
+    margin-top: 10px;
+
+    color: var(--accent);
+
+    cursor: pointer;
+
+    font-size: .9rem;
+}
+
+.read-more:hover {
+
+    color: white;
+}
+
+#lightbox {
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, .95);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+#lightbox-image {
+
+    max-width: 90%;
+
+    max-height: 90%;
+
+    object-fit: contain;
+}
+
+#close-lightbox {
+
+    position: absolute;
+
+    top: 20px;
+    right: 30px;
+
+    font-size: 3rem;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+/* SMARTPHONE */
+
+@media(max-width:768px) {
+
+    .profile {
+        padding-top: 25px;
+    }
+
+    .profile img {
+
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile h1 {
+
+        font-size: 2.4rem;
+    }
+
+    .quote {
+
+        font-size: 1.5rem;
+    }
+
+    /* ALBEN WIE INSTAGRAM STORIES */
+
+    .albums {
+
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+        text-align: center;
+        overflow-x: auto;
+
+        gap: 15px;
+
+        padding-bottom: 10px;
+    }
+
+    .albums::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+.album img {
+
+    width: 80px;
+    height: 80px;
+
+    min-width: 80px;
+}
+
+/* FEED */
+
+.post {
+
+    border-radius: 20px;
+}
+
+.post-single img {
+
+    max-height: 220px;
+}
+
+.post-gallery {
+
+    gap: 4px;
+}
+
+.post-gallery img {
+
+    height: 120px;
+}
+
+header h1 {
+
+    font-size: 2.4rem;
+}
+
+.scroll-down {
+
+    left: 8px;
+
+    font-size: 1rem;
+}
